@@ -111,6 +111,8 @@ export component MainWindow inherits Window {
     in-out property <string> report-bills-total-text: "";
     in-out property <string> bills-sort-column: "bill_no";
     in-out property <bool> bills-sort-ascending: false;
+    in property <string> app-version: "0.4.1";
+    in property <string> app-version-suffix: "-a2";
     
     // ==================== CALLBACKS ====================
     callback quit();
@@ -371,6 +373,8 @@ export component MainWindow inherits Window {
                     store-address: root.store-address-text;
                     store-phone: root.store-phone-text;
                     store-fssai: root.store-fssai-text;
+                    app-version: root.app-version;
+                    app-version-suffix: root.app-version-suffix;
                 }
 
                 SideBar {

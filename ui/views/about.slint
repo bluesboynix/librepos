@@ -8,6 +8,8 @@ export component AboutView inherits Rectangle {
     in property <string> store-address: "";
     in property <string> store-phone: "";
     in property <string> store-fssai: "";
+    in property <string> app-version: "";
+    in property <string> app-version-suffix: "-a2";
 
     VerticalLayout {
         padding: 30px;
@@ -34,7 +36,7 @@ export component AboutView inherits Rectangle {
                 vertical-alignment: center;
             }
             Text {
-                text: "v0.4.1-a1";
+                text: "v" + root.app-version + root.app-version-suffix;
                 color: Theme.text-note;
                 font-size: 16px;
                 font-weight: 700;

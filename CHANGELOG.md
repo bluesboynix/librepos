@@ -3,6 +3,13 @@
 All notable changes to LibrePOS. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.4.1-a2] — 2026-12-04
+
+### Changed
+- About screen version string now reads from `CARGO_PKG_VERSION` at
+  runtime — `Cargo.toml` is the single source of truth for the base
+  version; only the `-aN` suffix is edited per alpha.
+
 ## [v0.4.1-a1] — 2026-12-04
 
 ### Added
