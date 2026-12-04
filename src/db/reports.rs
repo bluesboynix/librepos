@@ -195,7 +195,15 @@ pub fn get_bills(
                 OR o.table_name LIKE '%' || ?4 || '%'
                 OR o.area_name LIKE '%' || ?4 || '%'
                 OR o.customer_name LIKE '%' || ?4 || '%'
-                OR o.customer_phone LIKE '%' || ?4 || '%')
+                OR o.customer_phone LIKE '%' || ?4 || '%'
+                OR o.status LIKE '%' || ?4 || '%'
+                OR o.payment_status LIKE '%' || ?4 || '%'
+                OR o.void_reason LIKE '%' || ?4 || '%'
+                OR EXISTS (
+                    SELECT 1 FROM payments p
+                    WHERE p.order_id = o.id
+                      AND p.method LIKE '%' || ?4 || '%'
+                ))
          ORDER BY o.closed_at DESC
          LIMIT ?3"
     } else {
@@ -216,7 +224,15 @@ pub fn get_bills(
                 OR o.table_name LIKE '%' || ?4 || '%'
                 OR o.area_name LIKE '%' || ?4 || '%'
                 OR o.customer_name LIKE '%' || ?4 || '%'
-                OR o.customer_phone LIKE '%' || ?4 || '%')
+                OR o.customer_phone LIKE '%' || ?4 || '%'
+                OR o.status LIKE '%' || ?4 || '%'
+                OR o.payment_status LIKE '%' || ?4 || '%'
+                OR o.void_reason LIKE '%' || ?4 || '%'
+                OR EXISTS (
+                    SELECT 1 FROM payments p
+                    WHERE p.order_id = o.id
+                      AND p.method LIKE '%' || ?4 || '%'
+                ))
          ORDER BY o.closed_at DESC
          LIMIT ?3"
     };
@@ -236,8 +252,8 @@ pub fn get_bills(
                 void_reason: row.get(8)?,
                 edit_count: row.get(9)?,
                 payment_methods: row.get(10)?,
-                customer_name: row.get(11)?,   // <-- Added
-                customer_phone: row.get(12)?,  // <-- Added
+                customer_name: row.get(11)?,
+                customer_phone: row.get(12)?,
             })
         })?
         .collect::<Result<Vec<_>>>()?;

@@ -33,6 +33,8 @@ export component ReportsView inherits Rectangle {
     in-out property <bool> focus-search-requested: false;
     in property <[string]> bill-categories;
     in property <string> bills-total-text: "";
+    in-out property <string> bills-sort-column: "bill_no";
+    in-out property <bool> bills-sort-ascending: false;
     
     callback refresh(string, string);
     callback quick-range(int);
@@ -47,6 +49,7 @@ export component ReportsView inherits Rectangle {
     callback key-pressed(string, bool, bool, bool, bool) -> bool;
     callback filter-changed(string);    
     callback preview-bill();
+    callback sort-bills(string);
     
     VerticalLayout {
         padding: 15px;
@@ -145,6 +148,9 @@ export component ReportsView inherits Rectangle {
                 search-changed(query) => { root.filter-bills(query); }
                 edit-bill => { root.edit-bill(); }
                 preview-bill => { root.preview-bill(); }
+                sort-column <=> root.bills-sort-column;
+                sort-ascending <=> root.bills-sort-ascending;
+                sort-bills(col) => { root.sort-bills(col); }
             }
         }
     }

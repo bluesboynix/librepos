@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to LibrePOS. Format loosely follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [v0.4.1-a1] — 2026-12-04
+
+### Added
+- Bills tab search now matches: status (`paid` / `unpaid` / `void`),
+  payment mode (`cash` / `upi` / `card` / `due`), and void reason
+  (`Customer cancelled`, `Wrong entry`, `Duplicate`, `Refunded`),
+  in addition to the existing bill no / table / area / customer /
+  phone matching.
+- Bills tab columns are now **sortable** — click a header to sort
+  ascending, click again for descending, arrow indicator shows the
+  current sort. Default sort is Bill No, descending (newest first).
+- Menu view item list now scrolls properly when items exceed the
+  visible area (wrapped in `ScrollView`).
+
+### Fixed
+- Removed a duplicated search box in `ui/views/menu.slint` that was
+  silently intercepting keystrokes and preventing `Ctrl+F` from
+  focusing the real search box.
+
+### Changed
+- Version bumped to `v0.4.1-a1`.
+
+## [v0.4.0-alpha.7] — (pre-session)
+
+- Baseline alpha — see README for the full feature list.

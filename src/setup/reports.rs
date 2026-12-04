@@ -3,7 +3,7 @@ use crate::{
     ReportItem, ReportPayment, ReportSummary,
 };
 use crate::db;
-use slint::{ComponentHandle, VecModel};
+use slint::{ComponentHandle, Model, VecModel};
 use std::rc::Rc;
 
 fn sum_bills_total(bills: &[db::reports::BillRow]) -> f64 {
@@ -25,6 +25,46 @@ fn nice_label(v: f64) -> String {
         return format!("{:.1}K", v / 1000.0);
     }
     format!("{:.1}M", v / 1_000_000.0)
+}
+
+fn sort_bills_rows(rows: &mut Vec<ReportBill>, column: &str, ascending: bool) {
+    use std::cmp::Ordering;
+    rows.sort_by(|a, b| {
+        let ord = match column {
+            "bill_no" => a.bill_no.as_str().cmp(b.bill_no.as_str()),
+            "table_name" => a.table_name.as_str().cmp(b.table_name.as_str()),
+            "area_name" => a.area_name.as_str().cmp(b.area_name.as_str()),
+            "total" => {
+                let ta: f64 = a.total.as_str().parse().unwrap_or(0.0);
+                let tb: f64 = b.total.as_str().parse().unwrap_or(0.0);
+                ta.partial_cmp(&tb).unwrap_or(Ordering::Equal)
+            }
+            "closed_at" => a.closed_at.as_str().cmp(b.closed_at.as_str()),
+            "status" => a.status.as_str().cmp(b.status.as_str()),
+            "payment_methods" => {
+                a.payment_methods.as_str().cmp(b.payment_methods.as_str())
+            }
+            "customer_name" => {
+                a.customer_name.as_str().cmp(b.customer_name.as_str())
+            }
+            "customer_phone" => {
+                a.customer_phone.as_str().cmp(b.customer_phone.as_str())
+            }
+            _ => Ordering::Equal,
+        };
+        if ascending { ord } else { ord.reverse() }
+    });
+}
+
+fn set_sorted_bills(
+    window: &MainWindow,
+    bills_model: &Rc<VecModel<ReportBill>>,
+    mut rows: Vec<ReportBill>,
+) {
+    let column = window.get_bills_sort_column().to_string();
+    let ascending = window.get_bills_sort_ascending();
+    sort_bills_rows(&mut rows, &column, ascending);
+    bills_model.set_vec(rows);
 }
 
 fn run_report(
@@ -134,11 +174,11 @@ fn run_report(
                 void_reason: x.void_reason.into(),
                 edit_count: x.edit_count,
                 payment_methods: x.payment_methods.into(),
-                customer_name: x.customer_name.into(),       // ← add
-                customer_phone: x.customer_phone.into(),     // ← add
+                customer_name: x.customer_name.into(),
+                customer_phone: x.customer_phone.into(),
             })
             .collect();
-        bills.set_vec(rows);
+        set_sorted_bills(window, bills, rows);
     }
 }
 
@@ -435,7 +475,7 @@ pub fn setup_reports_callbacks(
                         customer_phone: x.customer_phone.into(),
                     })
                     .collect();
-                bills_t.set_vec(rows);
+                set_sorted_bills(&window, &bills_t, rows);
             }
         }
     });
@@ -473,12 +513,37 @@ pub fn setup_reports_callbacks(
                     void_reason: x.void_reason.into(),
                     edit_count: x.edit_count,
                     payment_methods: x.payment_methods.into(),
-                    customer_name: x.customer_name.into(),       // ← add
-                    customer_phone: x.customer_phone.into(),     // ← add
+                    customer_name: x.customer_name.into(),
+                    customer_phone: x.customer_phone.into(),
                 })
                 .collect();
-            bills_filt.set_vec(rows);
+            set_sorted_bills(&window, &bills_filt, rows);
         }
+    });
+
+    // ==================== SORT BILLS ====================
+    let weak_window_sort = window.as_weak();
+    let bills_sort = bills.clone();
+    window.on_sort_bills(move |column| {
+        let Some(window) = weak_window_sort.upgrade() else {
+            return;
+        };
+
+        let current = window.get_bills_sort_column().to_string();
+        let column_str = column.to_string();
+        let ascending = if current == column_str {
+            !window.get_bills_sort_ascending()
+        } else {
+            true // new column: default to ascending
+        };
+        window.set_bills_sort_column(column.clone());
+        window.set_bills_sort_ascending(ascending);
+
+        let mut rows: Vec<ReportBill> = (0..bills_sort.row_count())
+            .map(|i| bills_sort.row_data(i).unwrap())
+            .collect();
+        sort_bills_rows(&mut rows, &column_str, ascending);
+        bills_sort.set_vec(rows);
     });
 
     // ==================== EXPORT REPORTS ====================

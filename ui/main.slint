@@ -109,7 +109,9 @@ export component MainWindow inherits Window {
     in-out property <bool> remove-order-dialog-open: false;
     in-out property <bool> bill-preview-open: false;
     in-out property <string> report-bills-total-text: "";
-
+    in-out property <string> bills-sort-column: "bill_no";
+    in-out property <bool> bills-sort-ascending: false;
+    
     // ==================== CALLBACKS ====================
     callback quit();
     callback home();
@@ -168,6 +170,7 @@ export component MainWindow inherits Window {
     callback data-changed();
     callback filter-top-items(string);
     callback export-reports(string, string);
+    callback sort-bills(string);
 
     // ==================== UI LAYOUT ====================
     main-scope := FocusScope {
@@ -242,6 +245,9 @@ export component MainWindow inherits Window {
                     void-bill => { root.void-dialog-open = true; }
                     revive => { root.revive(); }
                     toggle-voided => { root.toggle-voided(); }
+                    bills-sort-column <=> root.bills-sort-column;
+                    bills-sort-ascending <=> root.bills-sort-ascending;
+                    sort-bills(col) => { root.sort-bills(col); }
                     filter-bills(query) => { root.filter-bills(query); }
                     edit-bill => { root.edit-bill(); }
                     focus-search-requested <=> root.focus-search-requested;
