@@ -10,9 +10,42 @@ use slint::{Model, VecModel};
 use std::cell::RefCell;
 use std::rc::Rc;
 
+fn clean_readme(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for line in raw.lines() {
+        let t = line.trim_start();
+
+        // Skip table rows and table separators
+        if t.starts_with('|') {
+            continue;
+        }
+        // Skip horizontal rules (---, ***, ___)
+        if t.len() >= 3
+            && (t.chars().all(|c| c == '-' || c == ' ')
+                || t.chars().all(|c| c == '*' || c == ' ')
+                || t.chars().all(|c| c == '_' || c == ' '))
+        {
+            continue;
+        }
+        // Skip code fence markers (but keep the code lines themselves)
+        if t.starts_with("```") {
+            continue;
+        }
+
+        // Strip leading # heading markers, then ** bold ** and backticks
+        let stripped = t.trim_start_matches('#').trim_start();
+        let clean = stripped.replace("**", "").replace('`', "");
+
+        out.push_str(&clean);
+        out.push('\n');
+    }
+    out
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let window = MainWindow::new()?;
     window.set_app_version(env!("CARGO_PKG_VERSION").into());
+    window.set_about_readme(clean_readme(include_str!("../README.md")).into());
     window.show()?;
     window.window().set_maximized(true);
 

@@ -31,6 +31,11 @@ export component MainWindow inherits Window {
     forward-focus: main-scope;
 
     // ==================== PROPERTIES ====================
+
+    // version
+    in property <string> app-version: "0.4.1";
+    in property <string> app-version-suffix: "-a3";    
+    
     in-out property <bool> sidebar-open: false;
     in-out property <bool> quit-dialog-open: false;
     in-out property <bool> void-dialog-open: false;
@@ -111,8 +116,7 @@ export component MainWindow inherits Window {
     in-out property <string> report-bills-total-text: "";
     in-out property <string> bills-sort-column: "bill_no";
     in-out property <bool> bills-sort-ascending: false;
-    in property <string> app-version: "0.4.1";
-    in property <string> app-version-suffix: "-a2";
+    in property <string> about-readme: "";
     
     // ==================== CALLBACKS ====================
     callback quit();
@@ -375,6 +379,7 @@ export component MainWindow inherits Window {
                     store-fssai: root.store-fssai-text;
                     app-version: root.app-version;
                     app-version-suffix: root.app-version-suffix;
+                    about-readme: root.about-readme;
                 }
 
                 SideBar {
