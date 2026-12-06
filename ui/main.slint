@@ -6,7 +6,7 @@ import { BillView } from "views/bill.slint";
 import { ItemDetailsView } from "views/item_details.slint";
 import { AboutView } from "views/about.slint";
 
-import { MenuItem, IngredientRow, OrderLine, TableArea, ReportSummary, ReportItem, ReportPayment, ReportDay, ReportBill, BillDetail, ShortcutEntry } from "db-types.slint";
+import { MenuItem, IngredientRow, OrderLine, TableArea, ReportSummary, ReportItem, ReportPayment, ReportDay, ReportBill, BillDetail, ShortcutEntry, CalendarDay } from "db-types.slint";
 
 import { TopBar } from "components/top_bar.slint";
 import { SideBar } from "components/sidebar.slint";
@@ -18,14 +18,18 @@ import { ExportDialog } from "components/export_dialog.slint";
 import { BillPreview } from "components/bill_preview.slint";
 import { RemoveOrderDialog } from "components/remove_order_dialog.slint";
 import { EditBlockedDialog } from "components/edit_blocked_dialog.slint";
+import { DatePicker } from "components/date_picker.slint";
 
 import "./fonts/DejaVuSans.ttf";
+
+import { Theme } from "theme.slint";
+export { Theme, Palette } from "theme.slint";
 
 export component MainWindow inherits Window {
     preferred-width: 100%;
     preferred-height: 100%;
     title: "LibrePOS";
-    background: #505050;
+    background: Theme.bg-window;
     default-font-family: "DejaVu Sans";
 
     forward-focus: main-scope;
@@ -34,7 +38,7 @@ export component MainWindow inherits Window {
 
     // version
     in property <string> app-version: "0.4.1";
-    in property <string> app-version-suffix: "-a3";    
+    in property <string> app-version-suffix: "-a4";    
     
     in-out property <bool> sidebar-open: false;
     in-out property <bool> quit-dialog-open: false;
@@ -117,6 +121,12 @@ export component MainWindow inherits Window {
     in-out property <string> bills-sort-column: "bill_no";
     in-out property <bool> bills-sort-ascending: false;
     in property <string> about-readme: "";
+    in-out property <bool> date-picker-open: false;
+    in-out property <string> date-picker-title: "";
+    in-out property <[CalendarDay]> date-picker-days;
+    in-out property <length> date-picker-x: 0px;
+    in-out property <length> date-picker-y: 0px;
+    in-out property <string> active-theme: "dark";
     
     // ==================== CALLBACKS ====================
     callback quit();
@@ -177,6 +187,13 @@ export component MainWindow inherits Window {
     callback filter-top-items(string);
     callback export-reports(string, string);
     callback sort-bills(string);
+    callback show-date-picker(string, length, length);
+    callback close-date-picker();
+    callback date-picker-prev-month();
+    callback date-picker-next-month();
+    callback date-picker-today();
+    callback date-picker-picked(string);
+    callback theme-changed(string);
 
     // ==================== UI LAYOUT ====================
     main-scope := FocusScope {
@@ -204,7 +221,7 @@ export component MainWindow inherits Window {
 
             Rectangle {
                 vertical-stretch: 1;
-                background: #5a5a5a;
+                background: Theme.bg-window;
 
                 TouchArea {
                     width: parent.width;
@@ -260,6 +277,8 @@ export component MainWindow inherits Window {
                     key-pressed(text, ctrl, shift, alt, meta) => { root.key-pressed(text, ctrl, shift, alt, meta) }
                     export-reports(from, to) => { root.export-reports(from, to); }
                     preview-bill => { root.bill-preview-open = true; }
+                    date-picker-open <=> root.date-picker-open;
+                    show-date-picker(target, x, y) => { root.show-date-picker(target, x, y); }
                 }
 
                 // Menu
@@ -297,6 +316,8 @@ export component MainWindow inherits Window {
                     currency-changed => { root.currency-changed(); }
                     change-shortcut(action, description, current) => { root.start-shortcut-capture(action, description, current); }
                     store-info-changed => { root.store-info-changed(); }
+                    active-theme <=> root.active-theme;
+                    theme-changed(name) => { root.theme-changed(name); }
                 }
 
                 // Bill
@@ -401,7 +422,7 @@ export component MainWindow inherits Window {
             // Status bar — Store Info
             Rectangle {
                 height: 30px;
-                background: #101010;
+                background: Theme.bg-topbar;
                 HorizontalLayout {
                     padding-left: 12px;
                     padding-right: 12px;
@@ -509,5 +530,18 @@ export component MainWindow inherits Window {
     if root.edit-blocked-dialog-open : EditBlockedDialog {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
         close => { root.edit-blocked-dialog-open = false; }
+    }
+
+    if root.date-picker-open : DatePicker {
+        x: 0px; y: 0px; width: parent.width; height: parent.height;
+        anchor-x: root.date-picker-x;
+        anchor-y: root.date-picker-y;
+        title: root.date-picker-title;
+        days: root.date-picker-days;
+        close => { root.close-date-picker(); }
+        prev-month => { root.date-picker-prev-month(); }
+        next-month => { root.date-picker-next-month(); }
+        today => { root.date-picker-today(); }
+        day-picked(date) => { root.date-picker-picked(date); }
     }
 }

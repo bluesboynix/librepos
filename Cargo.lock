@@ -2691,6 +2691,7 @@ dependencies = [
 name = "librepos"
 version = "0.4.1"
 dependencies = [
+ "chrono",
  "printpdf",
  "rusqlite",
  "slint",

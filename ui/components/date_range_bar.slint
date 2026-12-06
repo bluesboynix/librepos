@@ -11,6 +11,7 @@ export component DateRangeBar inherits Rectangle {
 
     callback show(string, string);
     callback quick-range(int);
+    callback show-date-picker(string, length, length);
 
     HorizontalLayout {
         alignment: start;
@@ -36,6 +37,42 @@ export component DateRangeBar inherits Rectangle {
                 vertical-alignment: center;
             }
         }
+        // From calendar button
+        Rectangle {
+            width: 30px;
+            height: 30px;
+            background: cal-from-hover.has-hover
+                ? Theme.btn-neutral-hover
+                : Theme.btn-neutral;
+            border-radius: Theme.radius-sm;
+            border-width: 1px;
+            border-color: Theme.accent;
+            cal-from-hover := TouchArea {
+                clicked => {
+                    root.show-date-picker(
+                        "from",
+                        self.absolute-position.x,
+                        self.absolute-position.y + self.height + 4px,
+                    );
+                }
+            }
+            Rectangle {
+                x: 6px; y: 6px;
+                width: parent.width - 12px; height: 4px;
+                background: Theme.accent;
+                border-radius: 1px;
+            }
+            Rectangle {
+                x: 6px; y: 11px;
+                width: parent.width - 12px;
+                height: parent.height - 17px;
+                border-width: 1px;
+                border-color: Theme.accent;
+                border-radius: 1px;
+                background: transparent;
+            }
+        }
+
         Text {
             text: "To:";
             color: Theme.text-primary;
@@ -56,6 +93,42 @@ export component DateRangeBar inherits Rectangle {
                 vertical-alignment: center;
             }
         }
+        // To calendar button
+        Rectangle {
+            width: 30px;
+            height: 30px;
+            background: cal-to-hover.has-hover
+                ? Theme.btn-neutral-hover
+                : Theme.btn-neutral;
+            border-radius: Theme.radius-sm;
+            border-width: 1px;
+            border-color: Theme.accent;
+            cal-to-hover := TouchArea {
+                clicked => {
+                    root.show-date-picker(
+                        "to",
+                        self.absolute-position.x,
+                        self.absolute-position.y + self.height + 4px,
+                    );
+                }
+            }
+            Rectangle {
+                x: 6px; y: 6px;
+                width: parent.width - 12px; height: 4px;
+                background: Theme.accent;
+                border-radius: 1px;
+            }
+            Rectangle {
+                x: 6px; y: 11px;
+                width: parent.width - 12px;
+                height: parent.height - 17px;
+                border-width: 1px;
+                border-color: Theme.accent;
+                border-radius: 1px;
+                background: transparent;
+            }
+        }
+
         Rectangle {
             width: 70px;
             height: 30px;
@@ -78,10 +151,8 @@ export component DateRangeBar inherits Rectangle {
             }
         }
 
-        // Spacer
         Rectangle { horizontal-stretch: 1; }
 
-        // Quick range buttons
         Rectangle {
             width: 70px;
             height: 30px;

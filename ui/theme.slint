@@ -1,53 +1,118 @@
+export struct Palette {
+    bg-window: color,
+    bg-topbar: color,
+    bg-panel: color,
+    bg-panel-alt: color,
+    bg-row-odd: color,
+    bg-row-even: color,
+    bg-row-hover: color,
+    bg-button: color,
+    bg-button-hover: color,
+    bg-input: color,
+    bg-input-alt: color,
+    bg-input-yellow: color,
+    bg-input-blue: color,
+    bg-input-green: color,
+    accent: color,
+    accent-selected: color,
+    accent-row-active: color,
+    text-primary: color,
+    text-secondary: color,
+    text-muted: color,
+    text-dim: color,
+    text-note: color,
+    text-total: color,
+    btn-save: color,
+    btn-save-hover: color,
+    btn-print: color,
+    btn-print-hover: color,
+    btn-danger: color,
+    btn-danger-hover: color,
+    btn-neutral: color,
+    btn-neutral-hover: color,
+    border-line: color,
+    border-subtle: color,
+}
+
 export global Theme {
-    // Backgrounds
-    out property <color> bg-window: #505050;
-    out property <color> bg-topbar: #101010;
-    out property <color> bg-panel: #404040;
-    out property <color> bg-panel-alt: #303030;
-    out property <color> bg-row-odd: #383838;
-    out property <color> bg-row-even: #404040;
-    out property <color> bg-row-hover: #505050;
-    out property <color> bg-button: #444444;
-    out property <color> bg-button-hover: #555555;
-    out property <color> bg-input: #d0d0d0;
-    out property <color> bg-input-alt: #fafafa;
-    out property <color> bg-input-yellow: #ffffcc;
-    out property <color> bg-input-blue: #ccffff;
-    out property <color> bg-input-green: #ccffcc;
+    // Default = current "dark" palette (matches pre-theme-switching behavior)
+    in-out property <Palette> active: {
+        bg-window: #505050,
+        bg-topbar: #101010,
+        bg-panel: #404040,
+        bg-panel-alt: #303030,
+        bg-row-odd: #383838,
+        bg-row-even: #404040,
+        bg-row-hover: #505050,
+        bg-button: #444444,
+        bg-button-hover: #555555,
+        bg-input: #d0d0d0,
+        bg-input-alt: #fafafa,
+        bg-input-yellow: #ffffcc,
+        bg-input-blue: #ccffff,
+        bg-input-green: #ccffcc,
+        accent: #00ffff,
+        accent-selected: #00aa00,
+        accent-row-active: #0066aa,
+        text-primary: #ffffff,
+        text-secondary: #cccccc,
+        text-muted: #909090,
+        text-dim: #888888,
+        text-note: #ffcc00,
+        text-total: #00ff00,
+        btn-save: #004400,
+        btn-save-hover: #005500,
+        btn-print: #444400,
+        btn-print-hover: #555500,
+        btn-danger: #883333,
+        btn-danger-hover: #aa3333,
+        btn-neutral: #444444,
+        btn-neutral-hover: #555555,
+        border-line: #808080,
+        border-subtle: #606060,
+    };
 
-    // Accents
-    out property <color> accent: #00ffff;
-    out property <color> accent-selected: #00aa00;
-    out property <color> accent-row-active: #0066aa;
-    out property <color> text-primary: white;
-    out property <color> text-secondary: #cccccc;
-    out property <color> text-muted: #909090;
-    out property <color> text-dim: #888888;
-    out property <color> text-note: #ffcc00;
-    out property <color> text-total: #00ff00;
+    // Derived read-only accessors — every existing `Theme.X` reference still works
+    out property <color> bg-window: active.bg-window;
+    out property <color> bg-topbar: active.bg-topbar;
+    out property <color> bg-panel: active.bg-panel;
+    out property <color> bg-panel-alt: active.bg-panel-alt;
+    out property <color> bg-row-odd: active.bg-row-odd;
+    out property <color> bg-row-even: active.bg-row-even;
+    out property <color> bg-row-hover: active.bg-row-hover;
+    out property <color> bg-button: active.bg-button;
+    out property <color> bg-button-hover: active.bg-button-hover;
+    out property <color> bg-input: active.bg-input;
+    out property <color> bg-input-alt: active.bg-input-alt;
+    out property <color> bg-input-yellow: active.bg-input-yellow;
+    out property <color> bg-input-blue: active.bg-input-blue;
+    out property <color> bg-input-green: active.bg-input-green;
+    out property <color> accent: active.accent;
+    out property <color> accent-selected: active.accent-selected;
+    out property <color> accent-row-active: active.accent-row-active;
+    out property <color> text-primary: active.text-primary;
+    out property <color> text-secondary: active.text-secondary;
+    out property <color> text-muted: active.text-muted;
+    out property <color> text-dim: active.text-dim;
+    out property <color> text-note: active.text-note;
+    out property <color> text-total: active.text-total;
+    out property <color> btn-save: active.btn-save;
+    out property <color> btn-save-hover: active.btn-save-hover;
+    out property <color> btn-print: active.btn-print;
+    out property <color> btn-print-hover: active.btn-print-hover;
+    out property <color> btn-danger: active.btn-danger;
+    out property <color> btn-danger-hover: active.btn-danger-hover;
+    out property <color> btn-neutral: active.btn-neutral;
+    out property <color> btn-neutral-hover: active.btn-neutral-hover;
+    out property <color> border-line: active.border-line;
+    out property <color> border-subtle: active.border-subtle;
 
-    // Buttons (semantic)
-    out property <color> btn-save: #004400;
-    out property <color> btn-save-hover: #005500;
-    out property <color> btn-print: #444400;
-    out property <color> btn-print-hover: #555500;
-    out property <color> btn-danger: #883333;
-    out property <color> btn-danger-hover: #aa3333;
-    out property <color> btn-neutral: #444444;
-    out property <color> btn-neutral-hover: #555555;
-
-    // Borders
-    out property <color> border-line: #808080;
-    out property <color> border-subtle: #606060;
-
-    // Spacing
+    // Spacing + radius (theme-independent)
     out property <length> pad-xs: 2px;
     out property <length> pad-sm: 4px;
     out property <length> pad-md: 8px;
     out property <length> pad-lg: 12px;
     out property <length> pad-xl: 20px;
-
-    // Radius
     out property <length> radius-sm: 4px;
     out property <length> radius-md: 8px;
     out property <length> radius-lg: 10px;

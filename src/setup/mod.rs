@@ -5,3 +5,5 @@ pub mod order_persistence;
 pub mod settings;
 pub mod reports;
 pub mod shortcuts;
+pub mod date_picker;
+pub mod theme;

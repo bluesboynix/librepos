@@ -1,0 +1,113 @@
+import { Theme } from "../../theme.slint";
+
+component ThemeButton inherits Rectangle {
+    width: 120px;
+    height: 84px;
+    background: active ? Theme.accent-row-active : Theme.bg-panel-alt;
+    border-radius: Theme.radius-md;
+    border-width: 2px;
+    border-color: active ? Theme.accent : Theme.border-line;
+
+    in property <string> label;
+    in property <color> preview-bg;
+    in property <color> preview-accent;
+    in property <bool> active: false;
+
+    callback picked();
+
+    hover := TouchArea { clicked => { root.picked(); } }
+
+    VerticalLayout {
+        padding: 6px;
+        spacing: 4px;
+
+        Rectangle {
+            height: 32px;
+            border-radius: 4px;
+            background: root.preview-bg;
+
+            Rectangle {
+                x: 6px;
+                y: 6px;
+                width: 20px;
+                height: 20px;
+                border-radius: 10px;
+                background: root.preview-accent;
+            }
+        }
+
+        Text {
+            text: root.label;
+            color: Theme.text-primary;
+            font-size: 12px;
+            horizontal-alignment: center;
+        }
+    }
+}
+
+export component ThemeConfigSection inherits Rectangle {
+    width: 100%;
+    background: transparent;
+
+    in-out property <string> active-theme: "dark";
+
+    callback theme-changed(string);
+
+    VerticalLayout {
+        spacing: Theme.pad-md;
+
+        Text {
+            text: "Appearance";
+            color: Theme.accent;
+            font-size: 18px;
+            horizontal-alignment: left;
+        }
+
+        Text {
+            text: "Choose a color theme. Dark variants work best; light theme is still being migrated.";
+            color: Theme.text-dim;
+            font-size: 12px;
+            wrap: word-wrap;
+        }
+
+        HorizontalLayout {
+            spacing: Theme.pad-md;
+
+            ThemeButton {
+                label: "Dark";
+                preview-bg: #505050;
+                preview-accent: #00ffff;
+                active: root.active-theme == "dark";
+                picked => { root.theme-changed("dark"); }
+            }
+            ThemeButton {
+                label: "Light";
+                preview-bg: #f5f5f5;
+                preview-accent: #0066cc;
+                active: root.active-theme == "light";
+                picked => { root.theme-changed("light"); }
+            }
+            ThemeButton {
+                label: "Twilight";
+                preview-bg: #2d1b3d;
+                preview-accent: #ff79c6;
+                active: root.active-theme == "twilight";
+                picked => { root.theme-changed("twilight"); }
+            }
+            ThemeButton {
+                label: "Nord";
+                preview-bg: #2e3440;
+                preview-accent: #88c0d0;
+                active: root.active-theme == "nord";
+                picked => { root.theme-changed("nord"); }
+            }
+            ThemeButton {
+                label: "Solarized";
+                preview-bg: #002b36;
+                preview-accent: #2aa198;
+                active: root.active-theme == "solarized-dark";
+                picked => { root.theme-changed("solarized-dark"); }
+            }
+        }
+    }
+}

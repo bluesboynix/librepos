@@ -122,3 +122,10 @@ export struct ShortcutEntry {
     description: string,
     combo: string,
 }
+
+export struct CalendarDay {
+    day: int,           // 0 for padding cells, 1-31 for real days
+    date-string: string, // "YYYY-MM-DD" (empty for padding)
+    is-today: bool,
+    is-selected: bool,
+}

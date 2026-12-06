@@ -113,6 +113,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     setup::areas::setup_area_callbacks(&window, conn.clone(), areas.clone());
     setup::settings::load_settings(&window, &conn);
     setup::settings::setup_settings_persistence(&window, conn.clone());
+    setup::settings::load_settings(&window, &conn);
+    setup::settings::setup_settings_persistence(&window, conn.clone());
+    setup::theme::setup_theme(&window, conn.clone());
     setup::order_persistence::setup_order_persistence(
         &window,
         conn.clone(),
@@ -140,6 +143,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         report_days.clone(),
         report_bills.clone(),
     );
+
+    // Date picker state + callbacks
+    let calendar_state = Rc::new(RefCell::new(setup::date_picker::CalendarState {
+        target: String::new(),
+        year: 2026,
+        month: 1,
+    }));
+    setup::date_picker::setup_date_picker(&window, calendar_state);
 
     // Shortcuts: load from DB, build display model, wire handler
     let shortcut_map = setup::shortcuts::load_shortcuts(&conn);

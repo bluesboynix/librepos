@@ -1,6 +1,8 @@
+import { Theme } from "../theme.slint";
+
 export component TopBar inherits Rectangle {
     height: 56px;
-    background: #101010;
+    background: Theme.bg-topbar;
 
     in-out property <bool> sidebar-open: false;
 
@@ -13,7 +15,7 @@ export component TopBar inherits Rectangle {
         y: 8px;
         width: 40px;
         height: 40px;
-        background: sidebar-open ? #505050 : #101010;
+        background: sidebar-open ? Theme.bg-row-hover : Theme.bg-topbar;
         border-radius: 6px;
 
         hamburger-area := TouchArea {
@@ -26,7 +28,7 @@ export component TopBar inherits Rectangle {
             width: parent.width;
             height: parent.height;
             text: "☰";
-            color: #00ffff;
+            color: Theme.accent;
             font-size: 22px;
             horizontal-alignment: center;
             vertical-alignment: center;
@@ -40,7 +42,7 @@ export component TopBar inherits Rectangle {
         height: parent.height;
         text: "LibrePOS";
         font-size: 20px;
-        color: #ff0000;
+        color: Theme.accent;
         vertical-alignment: center;
     }
 

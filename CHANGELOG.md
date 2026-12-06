@@ -3,6 +3,16 @@
 All notable changes to LibrePOS. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.4.1-a6] — 2026-12-07
+
+### Added
+- Selectable color themes (Settings → Appearance): Dark (default),
+  Light, Twilight, Nord, Solarized Dark. Choice persisted in the
+  settings table and applied on startup.
+- Five built-in palettes wired through the `Theme.active` struct;
+  every component that already uses `Theme.*` colors updates
+  instantly when the theme is switched.
+
 ## [v0.4.1-a2] — 2026-12-04
 
 ### Changed

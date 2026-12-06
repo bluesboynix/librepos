@@ -35,6 +35,7 @@ export component ReportsView inherits Rectangle {
     in property <string> bills-total-text: "";
     in-out property <string> bills-sort-column: "bill_no";
     in-out property <bool> bills-sort-ascending: false;
+    in-out property <bool> date-picker-open: false;
     
     callback refresh(string, string);
     callback quick-range(int);
@@ -50,6 +51,7 @@ export component ReportsView inherits Rectangle {
     callback filter-changed(string);    
     callback preview-bill();
     callback sort-bills(string);
+    callback show-date-picker(string, length, length);
     
     VerticalLayout {
         padding: 15px;
@@ -95,6 +97,7 @@ export component ReportsView inherits Rectangle {
             active-range <=> root.active-range;
             show(from, to) => { root.refresh(from, to); }
             quick-range(kind) => { root.quick-range(kind); }
+            show-date-picker(target, x, y) => { root.show-date-picker(target, x, y); }
         }
 
         ReportsTabs {

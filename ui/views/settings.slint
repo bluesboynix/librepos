@@ -7,6 +7,7 @@ import { CurrencyConfigSection } from "settings/currency_config.slint";
 import { ShortcutsConfigSection } from "settings/shortcuts_config.slint";
 import { StoreConfigSection } from "settings/store_config.slint";
 import { ScrollView } from "std-widgets.slint";
+import { ThemeConfigSection } from "settings/theme_config.slint";
 
 export component SettingsView inherits Rectangle {
     width: 100%;
@@ -23,6 +24,7 @@ export component SettingsView inherits Rectangle {
     in-out property <string> store-phone-text: "";
     in-out property <string> store-footer-text: "";
     in-out property <string> store-fssai-text: "";
+    in-out property <string> active-theme: "dark";
 
     callback add-area();
     callback remove-area(int);
@@ -32,6 +34,7 @@ export component SettingsView inherits Rectangle {
     callback currency-changed();
     callback change-shortcut(string, string, string);
     callback store-info-changed();
+    callback theme-changed(string);
 
     ScrollView {
         width: 100%;
@@ -85,6 +88,11 @@ export component SettingsView inherits Rectangle {
                 change-shortcut(action, description, current) => {
                     root.change-shortcut(action, description, current);
                 }
+            }
+            
+            ThemeConfigSection {
+                active-theme <=> root.active-theme;
+                theme-changed(name) => { root.theme-changed(name); }
             }
         }
     }
