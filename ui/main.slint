@@ -38,7 +38,7 @@ export component MainWindow inherits Window {
 
     // version
     in property <string> app-version: "0.4.1";
-    in property <string> app-version-suffix: "-a8";    
+    in property <string> app-version-suffix: "-a9";    
     
     in-out property <bool> sidebar-open: false;
     in-out property <bool> quit-dialog-open: false;
@@ -127,6 +127,7 @@ export component MainWindow inherits Window {
     in-out property <length> date-picker-x: 0px;
     in-out property <length> date-picker-y: 0px;
     in-out property <string> active-theme: "dark";
+    in-out property <string> bill-notes: "";
     
     // ==================== CALLBACKS ====================
     callback quit();
@@ -339,12 +340,13 @@ export component MainWindow inherits Window {
                     split-card-text <=> root.split-card-text;
                     customer-name <=> root.customer-name;
                     customer-phone <=> root.customer-phone;
-                    customer-address <=> root.customer-address;
                     search-text <=> root.menu-search-text;
                     note-dialog-open <=> root.note-dialog-open;
                     note-dialog-line-index <=> root.note-dialog-line-index;
                     note-dialog-text <=> root.note-dialog-text;
                     note-dialog-item-name <=> root.note-dialog-item-name;
+                    customer-address <=> root.customer-address;
+                    instructions <=> root.bill-notes;
                     search-changed(text) => {
                         root.menu-active-category = "";
                         root.filter-menu-items(text, "");

@@ -72,6 +72,8 @@ pub fn init_db(db_path: &str) -> rusqlite::Result<Connection> {
             customer_name TEXT DEFAULT '',
             customer_phone TEXT DEFAULT '',
             customer_address TEXT DEFAULT '',
+            customer_address TEXT DEFAULT '',
+            notes TEXT DEFAULT '',
             opened_at TEXT DEFAULT (datetime('now','localtime')),
             closed_at TEXT,
             created_at TEXT DEFAULT (datetime('now','localtime')),
@@ -147,6 +149,7 @@ pub fn init_db(db_path: &str) -> rusqlite::Result<Connection> {
         "ALTER TABLE orders ADD COLUMN void_reason TEXT DEFAULT ''",
         "ALTER TABLE orders ADD COLUMN voided_at TEXT",
         "ALTER TABLE areas ADD COLUMN sort_order INTEGER DEFAULT 0",
+        "ALTER TABLE orders ADD COLUMN notes TEXT DEFAULT ''",
     ];
     for sql in migrations.iter() {
         let _ = conn.execute(sql, []);

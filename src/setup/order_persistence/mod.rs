@@ -83,6 +83,7 @@ pub fn setup_order_persistence(
                     window.set_customer_name(order.customer_name.into());
                     window.set_customer_phone(order.customer_phone.into());
                     window.set_customer_address(order.customer_address.into());
+                    window.set_bill_notes(order.notes.into());
                 }
                 open_orders_open.borrow_mut().insert(table.clone(), id);
             }
@@ -96,6 +97,7 @@ pub fn setup_order_persistence(
                 window.set_customer_name("".into());
                 window.set_customer_phone("".into());
                 window.set_customer_address("".into());
+                window.set_bill_notes("".into());          
             }
         }
 
@@ -403,6 +405,7 @@ pub fn setup_order_persistence(
             customer_name: detail.customer_name.into(),
             customer_phone: detail.customer_phone.into(),
             customer_address: detail.customer_address.into(),
+            notes: detail.notes.into(),
             items: Rc::new(VecModel::from(items)).into(),
             payments: Rc::new(VecModel::from(payments)).into(),
             edit_history: Rc::new(VecModel::<slint::SharedString>::default())

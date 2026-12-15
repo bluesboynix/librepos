@@ -20,6 +20,7 @@ export component BillOrderPanel inherits Rectangle {
     callback remove-order-line(int);
     callback update-order-line-note(int, string);
     callback print-order();
+    callback instructions-changed();
 
     VerticalLayout {
         alignment: start;
@@ -165,9 +166,15 @@ export component BillOrderPanel inherits Rectangle {
             }
         }
 
+        Text {
+            text: "Notes";
+            color: #00ffff;
+            font-size: 14px;
+        }
+
         Rectangle {
             horizontal-stretch: 1;
-            height: instructions-input.preferred-height + 12px;
+            height: 110px;
             background: #d0d0d0;
             border-radius: 4px;
             clip: true;
@@ -177,8 +184,13 @@ export component BillOrderPanel inherits Rectangle {
                     horizontal-stretch: 1;
                     height: 100%;
                     color: black;
+                    single-line: false;
                     wrap: word-wrap;
+                    font-size: 14px;
                     text <=> root.instructions;
+                    edited => {
+                        root.instructions-changed();
+                    }
                 }
             }
         }

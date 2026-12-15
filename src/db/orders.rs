@@ -14,6 +14,7 @@ pub struct Order {
     pub customer_name: String,
     pub customer_phone: String,
     pub customer_address: String,
+    pub notes: String,
 }
 
 #[derive(Debug, Clone)]
@@ -40,7 +41,7 @@ pub fn get_open_order_by_table(
     let mut stmt = conn.prepare(
         "SELECT id, table_name, subtotal, gst, packaging, delivery,
                 discount, total, customer_name, customer_phone,
-                customer_address
+                customer_address, COALESCE(notes, '')
          FROM orders
          WHERE table_name = ?1 AND status = 'open'
          ORDER BY id DESC LIMIT 1",
@@ -59,6 +60,7 @@ pub fn get_open_order_by_table(
                 customer_name: row.get(8)?,
                 customer_phone: row.get(9)?,
                 customer_address: row.get(10)?,
+                notes: row.get(11)?,
             })
         })
         .optional()?;
@@ -142,14 +144,16 @@ pub fn update_order_totals(
     customer_name: &str,
     customer_phone: &str,
     customer_address: &str,
+    notes: &str,
 ) -> Result<()> {
     conn.execute(
         "UPDATE orders SET
             subtotal = ?1, cgst = ?2, sgst = ?3, gst = ?4,
             packaging = ?5, delivery = ?6, discount = ?7, total = ?8,
             customer_name = ?9, customer_phone = ?10, customer_address = ?11,
+            notes = ?12,
             updated_at = datetime('now','localtime')
-         WHERE id = ?12",
+         WHERE id = ?13",
         params![
             subtotal,
             cgst,
@@ -162,6 +166,7 @@ pub fn update_order_totals(
             customer_name,
             customer_phone,
             customer_address,
+            notes,
             order_id
         ],
     )?;

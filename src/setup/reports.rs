@@ -391,6 +391,7 @@ pub fn setup_reports_callbacks(
             customer_name: detail.customer_name.into(),
             customer_phone: detail.customer_phone.into(),
             customer_address: detail.customer_address.into(),
+            notes: detail.notes.into(),
             items: Rc::new(VecModel::from(items)).into(),
             payments: Rc::new(VecModel::from(payments)).into(),
             edit_history: Rc::new(VecModel::from(edit_history)).into(),

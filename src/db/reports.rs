@@ -297,6 +297,7 @@ pub struct BillDetail {
     pub customer_name: String,
     pub customer_phone: String,
     pub customer_address: String,
+    pub notes: String,
     pub items: Vec<BillLineRow>,
     pub payments: Vec<BillPaymentRow>,
     pub edit_history: Vec<String>,
@@ -315,33 +316,35 @@ pub fn get_bill_detail(
                     COALESCE(void_reason, ''),
                     COALESCE(voided_at, ''),
                     subtotal, cgst, sgst, gst, packaging, delivery, discount, total,
-                    customer_name, customer_phone, customer_address
+                    customer_name, customer_phone, customer_address,
+                    COALESCE(notes, '')
              FROM orders
              WHERE id = ?1
              LIMIT 1",
             [order_id],
             |row| {
                 Ok((
-                    row.get::<_, i64>(0)?,         // id
-                    row.get::<_, String>(1)?,      // bill_no
-                    row.get::<_, String>(2)?,      // table_name
-                    row.get::<_, String>(3)?,      // area_name
-                    row.get::<_, String>(4)?,      // closed_at
-                    row.get::<_, String>(5)?,      // payment_status
-                    row.get::<_, String>(6)?,      // status
-                    row.get::<_, String>(7)?,      // void_reason
-                    row.get::<_, String>(8)?,      // voided_at
-                    row.get::<_, f64>(9)?,         // subtotal
-                    row.get::<_, f64>(10)?,        // cgst
-                    row.get::<_, f64>(11)?,        // sgst
-                    row.get::<_, f64>(12)?,        // gst
-                    row.get::<_, f64>(13)?,        // packaging
-                    row.get::<_, f64>(14)?,        // delivery
-                    row.get::<_, f64>(15)?,        // discount
-                    row.get::<_, f64>(16)?,        // total
-                    row.get::<_, String>(17)?,     // customer_name
-                    row.get::<_, String>(18)?,     // customer_phone
-                    row.get::<_, String>(19)?,     // customer_address
+                    row.get::<_, i64>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, String>(3)?,
+                    row.get::<_, String>(4)?,
+                    row.get::<_, String>(5)?,
+                    row.get::<_, String>(6)?,
+                    row.get::<_, String>(7)?,
+                    row.get::<_, String>(8)?,
+                    row.get::<_, f64>(9)?,
+                    row.get::<_, f64>(10)?,
+                    row.get::<_, f64>(11)?,
+                    row.get::<_, f64>(12)?,
+                    row.get::<_, f64>(13)?,
+                    row.get::<_, f64>(14)?,
+                    row.get::<_, f64>(15)?,
+                    row.get::<_, f64>(16)?,
+                    row.get::<_, String>(17)?,
+                    row.get::<_, String>(18)?,
+                    row.get::<_, String>(19)?,
+                    row.get::<_, String>(20)?,
                 ))
             },
         )
@@ -351,13 +354,12 @@ pub fn get_bill_detail(
         id, bill_no, table_name, area_name, closed_at, payment_status,
         status, void_reason, voided_at,
         subtotal, cgst, sgst, gst, packaging, delivery, discount, total,
-        customer_name, customer_phone, customer_address,
+        customer_name, customer_phone, customer_address, notes,
     )) = order
     else {
         return Ok(None);
     };
 
-    // ---- Items ----
     let mut stmt = conn.prepare(
         "SELECT name, COALESCE(category, ''), quantity, unit_price, line_total,
                 COALESCE(note, '')
@@ -376,7 +378,6 @@ pub fn get_bill_detail(
         })?
         .collect::<Result<Vec<_>>>()?;
 
-    // ---- Payments ----
     let mut stmt = conn.prepare(
         "SELECT method, amount FROM payments WHERE order_id = ?1",
     )?;
@@ -389,7 +390,6 @@ pub fn get_bill_detail(
         })?
         .collect::<Result<Vec<_>>>()?;
 
-    // ---- Edit history ----
     let edit_history = crate::db::orders::get_order_edit_history(conn, order_id)
         .unwrap_or_default();
 
@@ -414,6 +414,7 @@ pub fn get_bill_detail(
         customer_name,
         customer_phone,
         customer_address,
+        notes,
         items,
         payments,
         edit_history,

@@ -85,6 +85,16 @@ pub fn generate_bill_pdf(
     if !detail.customer_phone.is_empty() {
         lines.push(Line { text: format!("Phone: {}", sanitize(&detail.customer_phone)), size: 10.0, bold: false, align: 0 });
     }
+    if !detail.notes.is_empty() {
+        for part in detail.notes.lines() {
+            lines.push(Line {
+                text: format!("Note: {}", sanitize(part)),
+                size: 9.0,
+                bold: false,
+                align: 0,
+            });
+        }
+    }
 
     lines.push(Line { text: "-".repeat(33), size: 9.0, bold: false, align: 0 });
 

@@ -158,6 +158,12 @@ export component BillPreview inherits Rectangle {
                             color: black;
                             font-size: 12px;
                         }
+                        if root.detail.notes != "" : Text {
+                            text: "Notes   : " + root.detail.notes;
+                            color: black;
+                            font-size: 12px;
+                            wrap: word-wrap;
+                        }
 
                    
                         Text {

@@ -92,6 +92,7 @@ export component BillView inherits Rectangle {
                 root.update-order-line-note(index, note);
             }
             print-order => { root.print-order(); }
+            instructions-changed => { root.data-changed(); }
         }
 
         // ----- Right: Bill Summary -----

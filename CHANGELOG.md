@@ -3,6 +3,19 @@
 All notable changes to LibrePOS. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.4.1-a9] — 2026-12-15
+
+### Added
+- Bill-level Notes field (under the Order panel) — a ~5-line text area
+  for instructions like "customer wants extra spice on dumplings".
+  Saved on the order record (new `orders.notes` column) and shown in
+  bill preview, bill detail view, and the exported PDF.
+
+### Fixed
+- The Notes text field in the bill view was previously not wired to
+  the main window or the database, so its content was lost when
+  navigating away or closing the bill.
+
 ## [v0.4.1-a8] — 2026-12-15
 
 ### Added

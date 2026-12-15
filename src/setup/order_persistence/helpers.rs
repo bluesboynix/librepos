@@ -9,7 +9,7 @@ use std::rc::Rc;
 #[allow(clippy::type_complexity)]
 pub fn read_bill_state(
     window: &MainWindow,
-) -> (f64, f64, f64, f64, f64, f64, String, String, String) {
+) -> (f64, f64, f64, f64, f64, f64, String, String, String, String) {
     let subtotal = window.get_bill_subtotal() as f64;
     let gst = window.get_bill_gst() as f64;
     let packaging = window.get_packaging_text().parse::<f64>().unwrap_or(0.0);
@@ -19,9 +19,10 @@ pub fn read_bill_state(
     let customer_name = window.get_customer_name().to_string();
     let customer_phone = window.get_customer_phone().to_string();
     let customer_address = window.get_customer_address().to_string();
+    let notes = window.get_bill_notes().to_string();
     (
         subtotal, gst, packaging, delivery, discount, total,
-        customer_name, customer_phone, customer_address,
+        customer_name, customer_phone, customer_address, notes,
     )
 }
 
@@ -96,7 +97,7 @@ pub fn save_bill_to_order(
 
     let (
         subtotal, gst, packaging, delivery, discount, total,
-        customer_name, customer_phone, customer_address,
+        customer_name, customer_phone, customer_address, notes,
     ) = read_bill_state(window);
 
     let cgst = window.get_cgst_text().parse::<f64>().unwrap_or(0.0);
@@ -116,6 +117,7 @@ pub fn save_bill_to_order(
         &customer_name,
         &customer_phone,
         &customer_address,
+        &notes,
     );
 
     save_payments(conn, order_id, window);

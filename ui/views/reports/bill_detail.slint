@@ -179,6 +179,12 @@ export component BillDetailView inherits Rectangle {
                             color: white;
                             font-size: 16px;
                         }
+                        if root.detail.notes != "" : Text {
+                            text: "Notes: " + root.detail.notes;
+                            color: #ffcc00;
+                            font-size: 16px;
+                            wrap: word-wrap;
+                        }
                     }
                 }
 
