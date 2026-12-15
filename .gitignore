@@ -1,3 +1,7 @@
 /target
+updater/target
 exports/
+backups/
 librepos.db
+librepos.db-wal
+librepos.db-shm
