@@ -3,6 +3,20 @@
 All notable changes to LibrePOS. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.4.1-a8] — 2026-12-15
+
+### Added
+- Auto-updater (`librepos-updater.exe`) — double-click on the Windows
+  POS machine to fetch and install the latest `librepos.exe` from the
+  GitHub release. Prompts before overwriting; leaves `librepos.db`,
+  `exports/`, and `backups/` untouched.
+- GitHub Actions CI — `cargo check`, `cargo clippy`, `cargo test` on
+  every push / PR to `main`.
+- GitHub Actions Release — on tag push, builds `librepos.exe` and
+  `librepos-updater.exe` on `windows-latest` and publishes them as
+  release assets. URL for the updater:
+  `…/releases/latest/download/librepos.exe`.
+
 ## [v0.4.1-a6] — 2026-12-07
 
 ### Added

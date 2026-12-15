@@ -4,7 +4,7 @@ A lightweight, offline-first Point of Sale system for small restaurants and cafÃ
 
 Built with **Rust** and **Slint** (a native GUI toolkit). All data is stored locally in SQLite â€” no internet, no cloud, no subscription.
 
-**Current release: `v0.4.0-alpha`**
+**Current release: `v0.4.1-a8`**
 
 ---
 
