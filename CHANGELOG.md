@@ -3,6 +3,25 @@
 All notable changes to LibrePOS. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v0.4.1-a10] — 2026-12-17
+
+### Added
+- Canonical GPL-3.0-only `LICENSE` file at the repo root.
+- `license`, `repository`, and `description` fields in `Cargo.toml`.
+- SPDX headers (`// SPDX-License-Identifier: GPL-3.0-only`) on all
+  Rust and Slint source files.
+
+### Changed
+- README License section expanded to state GPL-3.0-only explicitly,
+  link the `LICENSE` file, and note that Slint is used under its GPLv3
+  option.
+- Version bumped to `v0.4.1-a10`.
+
+### Notes
+- This is the licensing change that keeps LibrePOS on Slint's free
+  GPLv3 track. The binary distributed via GitHub Releases is covered
+  by the repo-root `LICENSE`.
+
 ## [v0.4.1-a9] — 2026-12-15
 
 ### Added

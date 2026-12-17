@@ -3,6 +3,9 @@ name = "librepos"
 version = "0.4.1"
 edition = "2024"
 build = "build.rs"
+license = "GPL-3.0-only"
+repository = "https://github.com/bluesboynix/librepos"
+description = "Offline-first Point of Sale system for small restaurants and cafés"
 
 [dependencies]
 slint = "1.17.1"

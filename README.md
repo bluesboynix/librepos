@@ -385,8 +385,21 @@ For crashes, run the app from a terminal to capture output:
 ```bash
 cargo run 2> librepos-error.log
 ```
+
 ## License
-GPLv3
+
+LibrePOS is licensed under the **GNU General Public License v3.0 only
+(GPL-3.0-only)**.
+
+- Full license text: [`LICENSE`](./LICENSE)
+- SPDX identifier: `GPL-3.0-only`
+
+This means you are free to use, modify, and redistribute LibrePOS, but
+any distributed work based on it must also be released under GPLv3 with
+source code available.
+
+LibrePOS uses [Slint](https://slint.dev) under its GPLv3 option, which
+makes the GUI toolkit free for open-source projects like this one.
 
 ## Acknowledgements
 * Slint — https://slint.dev
